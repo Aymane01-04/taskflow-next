@@ -15,7 +15,9 @@ export default function LoginPage() {
  setError('');
 
  try {
- const res = await fetch(`http://localhost:4000/users?email=${email}`);
+ const res = await fetch(
+ `/api/users?email=${encodeURIComponent(email)}`,
+ );
  const users = await res.json();
 
  if (users.length === 0 || users[0].password !== password) {
